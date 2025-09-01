@@ -9,41 +9,42 @@
     .chatbox {max-width:420px; margin:auto; height:90vh; display:flex; flex-direction:column; border:1px solid #ddd; border-radius:12px; background:#fff; overflow:hidden;}
 
     /* Header */
-    .header {display:flex; align-items:center; justify-content:space-between; background:#fff; padding:10px; border-bottom:1px solid #ddd;}
-    .header .back {font-size:20px; margin-right:8px; cursor:pointer;}
-    .header img {width:32px; height:32px; border-radius:50%; margin-right:10px;}
+    .header {display:flex; align-items:center; justify-content:space-between; background:#2e2e2e; color:#fff; padding:10px; border-bottom:1px solid #222;}
+    .header .back {font-size:22px; margin-right:8px; cursor:pointer;}
+    .header img {width:36px; height:36px; border-radius:50%; margin-right:10px;}
     .header .text {flex:1;}
-    .header .name {font-weight:bold; display:block;}
-    .header .status {font-size:12px; color:gray;}
-    .header .actions span {margin-left:12px; font-size:18px; cursor:pointer;}
+    .header .name {font-weight:bold; display:block; font-size:17px; color:#fff;}
+    .header .status {font-size:13px; color:#ccc; display:flex; align-items:center;}
+    .header .status::before {content:""; width:8px; height:8px; background:green; border-radius:50%; display:inline-block; margin-right:5px;}
+    .header .actions span {margin-left:12px; font-size:20px; cursor:pointer;}
 
     /* Messages */
     .messages {flex:1; padding:12px; overflow-y:auto;}
-    .msg {margin:8px 0; display:flex; align-items:flex-end;}
+    .msg {margin:10px 0; display:flex; align-items:flex-end; font-size:16px;}
     .msg.bot {justify-content:flex-start;}
     .msg.user {justify-content:flex-end;}
-    .msg img.avatar {width:28px; height:28px; border-radius:50%; margin:0 6px;}
-    .bubble {max-width:75%; padding:10px 14px; border-radius:18px; font-size:15px; line-height:1.4; word-wrap:break-word;}
+    .msg img.avatar {width:30px; height:30px; border-radius:50%; margin:0 6px;}
+    .bubble {max-width:75%; padding:12px 16px; border-radius:18px; font-size:16px; line-height:1.5; word-wrap:break-word;}
     .bot .bubble {background:#f1f1f1; color:#000;}
     .user .bubble {background:#0084ff; color:#fff;}
 
     /* Options */
     .options {margin:10px 0;}
-    .options button {background:#fff; border:1px solid #ddd; color:#000; padding:8px 14px; border-radius:20px; cursor:pointer; display:block; margin:6px 0; width:auto; max-width:70%; text-align:left; position:relative;}
+    .options button {background:#fff; border:1px solid #ddd; color:#000; padding:10px 16px; border-radius:20px; cursor:pointer; display:block; margin:6px 0; width:auto; max-width:70%; text-align:left; position:relative; font-size:16px;}
     .options button:hover {background:#f5f5f5;}
 
     /* Best Seller highlight */
     .options button.best-seller {border:2px solid #ff4d4d; font-weight:bold; animation:pulse 1.5s infinite;}
-    .options button.best-seller::after {content:"Best Seller"; position:absolute; top:-10px; right:-5px; background:#ff4d4d; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;}
+    .options button.best-seller::after {content:"Best Seller"; position:absolute; top:-10px; right:-5px; background:#ff4d4d; color:#fff; font-size:11px; padding:2px 6px; border-radius:10px;}
     @keyframes pulse {0%{transform:scale(1); box-shadow:0 0 0 0 rgba(255,77,77,0.7);} 70%{transform:scale(1.05); box-shadow:0 0 10px 10px rgba(255,77,77,0);} 100%{transform:scale(1); box-shadow:0 0 0 0 rgba(255,77,77,0);}}
 
     /* Form & Confirm */
-    #confirmBtn {width:100%; padding:12px; margin-top:10px; border-radius:20px; border:none; background:#0084ff; color:#fff; font-weight:bold; cursor:pointer;}
-    input {width:95%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ccc; outline:none;}
+    #confirmBtn {width:100%; padding:14px; margin-top:10px; border-radius:20px; border:none; background:#0084ff; color:#fff; font-weight:bold; cursor:pointer; font-size:16px;}
+    input {width:95%; padding:12px; margin:6px 0; border-radius:8px; border:1px solid #ccc; outline:none; font-size:15px;}
 
     /* Invoice */
-    .invoice {background:#fff; border-radius:12px; padding:15px; border:1px solid #ddd; font-size:15px; line-height:1.6;}
-    .invoice h3 {color:#0084ff; margin-top:0; border-bottom:1px solid #ddd; padding-bottom:6px;}
+    .invoice {background:#fff; border-radius:12px; padding:16px; border:1px solid #ddd; font-size:16px; line-height:1.6;}
+    .invoice h3 {color:#0084ff; margin-top:0; border-bottom:1px solid #ddd; padding-bottom:6px; font-size:17px;}
   </style>
 </head>
 <body>
@@ -78,11 +79,11 @@
       "৩পিস সাবান ৮৫০ টাকা (সাথে ১টি নাইট ক্রিম ফ্রী)": 850
     };
 
-    // ✅ লোকাল টাইম হেডারে
+    // ✅ হেডারে English টাইম
     function updateTime() {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString("bn-BD", {hour:'2-digit', minute:'2-digit'});
-      document.getElementById("statusText").innerText = "Active now · আপনার সময়: " + timeStr;
+      const timeStr = now.toLocaleTimeString("en-US", {hour:'2-digit', minute:'2-digit'});
+      document.getElementById("statusText").innerText = "Active now · " + timeStr;
     }
     updateTime();
     setInterval(updateTime, 60000);
